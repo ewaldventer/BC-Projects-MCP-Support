@@ -8,8 +8,8 @@ page 50116 "BTR Project Document API"
     APIGroup = 'projects';
     APIPublisher = 'braintree';
     APIVersion = 'v2.0';
-    EntityName = 'projectDocument';
-    EntitySetName = 'projectDocuments';
+    EntityName = 'projectDocumentType';
+    EntitySetName = 'projectDocumentTypes';
     InsertAllowed = false;
     ODataKeyFields = SystemId;
     PageType = API;
@@ -28,14 +28,6 @@ page 50116 "BTR Project Document API"
                 field(documentType; Rec."Document Type") { }
                 field(projectNo; Rec."Project No.") { }
                 field(uploadedTimeStamp; Rec."Uploaded TimeStamp") { }
-
-                part(projectDocumentLines; "BTR Project Document Lines")
-                {
-                    AboutText = 'Contains the content lines associated with the project document, if the uploaded project document is a Microsoft Word, Text, CSV or XML file.';
-                    EntityName = 'projectDocumentLine';
-                    EntitySetName = 'projectDocumentLines';
-                    SubPageLink = "Document No." = field("Document No.");
-                }
             }
         }
     }

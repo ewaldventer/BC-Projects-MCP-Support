@@ -8,11 +8,11 @@ page 50123 "BTR Project Document Line API"
     APIGroup = 'projects';
     APIPublisher = 'braintree';
     APIVersion = 'v2.0';
-    EntityName = 'projectDocumentLine';
-    EntitySetName = 'projectDocumentLines';
-    DeleteAllowed = false;
     InsertAllowed = false;
     ModifyAllowed = false;
+    DeleteAllowed = false;
+    EntityName = 'projectDocumentLine';
+    EntitySetName = 'projectDocumentLines';
     ODataKeyFields = SystemId;
     PageType = API;
     SourceTable = "BTR Project Document Line";
@@ -26,8 +26,22 @@ page 50123 "BTR Project Document Line API"
                 field(id; Rec.SystemId) { }
                 field(documentNo; Rec."Document No.") { }
                 field(lineNo; Rec."Line No.") { }
-                field("text"; Rec.Data) { }
+                field(documentName; ProjectDocumentHeader."Document Name") { }
+                field(description; ProjectDocumentHeader.Description) { }
+                field(documentType; ProjectDocumentHeader."Document Type") { }
+                field(projectNo; ProjectDocumentHeader."Project No.") { }
+                field(uploadedTimeStamp; ProjectDocumentHeader."Uploaded TimeStamp") { }
+                field(lineText; Rec.Data) { }
             }
         }
     }
+
+    trigger OnAfterGetRecord()
+    begin
+        if Rec."Document No." <> ProjectDocumentHeader."Document No." then
+            ProjectDocumentHeader.Get(Rec."Document No.");
+    end;
+
+    var
+        ProjectDocumentHeader: Record "BTR Project Document Header";
 }
