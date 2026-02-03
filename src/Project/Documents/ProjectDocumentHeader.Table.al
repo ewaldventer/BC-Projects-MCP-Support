@@ -179,15 +179,14 @@ table 50102 "BTR Project Document Header"
     procedure ProcessTextDocumentFromStream(FileStream: InStream)
     var
         documentContentLine: Record "BTR Project Document Line";
-        nvInStream: InStream;
         data: Text;
         lineNo: Integer;
     begin
         documentContentLine.SetRange("Document No.", Rec."Document No.");
         documentContentLine.DeleteAll();
 
-        while not nvInStream.EOS() do begin
-            nvInStream.ReadText(data, MaxStrLen(documentContentLine.Data));
+        while not FileStream.EOS() do begin
+            FileStream.ReadText(data, MaxStrLen(documentContentLine.Data));
             lineNo += 1;
 
             documentContentLine.Init();
