@@ -29,6 +29,7 @@ report 50100 "BTR Split Planning Line"
                     {
                         CaptionClass = StrSubstNo(PeriodLengthTxt, JobPlanningLine."Unit of Measure Code");
                         ToolTip = 'Enter the number of units per unit of measure to split the planning line into.';
+                        ApplicationArea = All;
 
                         trigger OnValidate()
                         begin
@@ -45,18 +46,21 @@ report 50100 "BTR Split Planning Line"
                         Editable = false;
                         Style = Strong;
                         ToolTip = 'Total quantity that will be split across the new planning lines.';
+                        ApplicationArea = All;
                     }
                     field("Periods To Create (Full)"; PeriodsToCreateFull)
                     {
                         Caption = 'Periods to Create (Full)';
                         Editable = false;
                         ToolTip = 'Number of periods that will have a full quantity assigned.';
+                        ApplicationArea = All;
                     }
                     field("Periods To Create (Partial)"; PeriodsToCreatePartial)
                     {
                         Caption = 'Periods to Create (Partial)';
                         Editable = false;
                         ToolTip = 'Number of periods that will have a partial quantity assigned.';
+                        ApplicationArea = All;
                     }
                     field("Periods To Create (Total)"; TotalPeriods)
                     {
@@ -64,12 +68,14 @@ report 50100 "BTR Split Planning Line"
                         Editable = false;
                         Style = Strong;
                         ToolTip = 'Total number of periods that the planning line will be split into.';
+                        ApplicationArea = All;
                     }
                     field("Partial Qty"; PartialQty)
                     {
                         Caption = 'Partial Quantity';
                         Editable = false;
                         ToolTip = 'Remainder Quantity, that didn''t fit evenly into the split lines.';
+                        ApplicationArea = All;
                     }
                 }
             }
@@ -135,7 +141,7 @@ report 50100 "BTR Split Planning Line"
     local procedure SplitPlanningLine()
     var
         companyInfo: Record "Company Information";
-        jobPlanningLine2: Record "Job Planning Line";
+        // jobPlanningLine2: Record "Job Planning Line";
         newCustomCalendarChanges: array[2] of Record "Customized Calendar Change";
         calendarManagement: Codeunit "Calendar Management";
         nextLineNo, i : Integer;
@@ -155,12 +161,13 @@ report 50100 "BTR Split Planning Line"
 
         for i := 2 to TotalPeriods do begin
 
-            jobPlanningLine2 := JobPlanningLine;
-            jobPlanningLine2.SetRange("Job No.", OriginalJobPlanningLine."Job No.");
-            jobPlanningLine2.SetRange("Job Task No.", OriginalJobPlanningLine."Job Task No.");
-            nextLineNo := JobPlanningLine."Line No." + 10000;
-            if jobPlanningLine2.Next() <> 0 then
-                nextLineNo := (JobPlanningLine."Line No." + jobPlanningLine2."Line No.") div 2;
+            // jobPlanningLine2 := JobPlanningLine;
+            // jobPlanningLine2.SetRange("Job No.", OriginalJobPlanningLine."Job No.");
+            // jobPlanningLine2.SetRange("Job Task No.", OriginalJobPlanningLine."Job Task No.");
+            // nextLineNo := JobPlanningLine."Line No." + 10000;
+            // if jobPlanningLine2.Next() <> 0 then
+            //     nextLineNo := (JobPlanningLine."Line No." + jobPlanningLine2."Line No.") div 2;
+            nextLineNo := JobPlanningLine."Line No." + 10;
 
             if (i = TotalPeriods) and (PeriodsToCreatePartial > 0) then
                 JobPlanningLine.Validate(Quantity, PartialQty);

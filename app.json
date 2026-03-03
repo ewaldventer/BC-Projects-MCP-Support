@@ -2,7 +2,7 @@
   "id": "4e9a05bf-e317-4f25-86bb-e4fae915e50c",
   "name": "Projects MCP Support",
   "publisher": "Braintree",
-  "version": "1.1.0.0",
+  "version": "1.1.0.2",
   "brief": "API agent for managing Projects data in Business Central.",
   "description": "The Projects Agent provides a set of API endpoints to manage and interact with project-related data in Business Central, including jobs, tasks, and planning lines. It enables seamless integration with external systems for project management and tracking.",
   "privacyStatement": "",
